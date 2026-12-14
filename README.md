@@ -1,3 +1,27 @@
+# CacheGuardian
+
+**Semantic cache for LLMs that blocks false-positive hits using entity extraction and cross-encoder revalidation.**
+
+Built with FastAPI, Redis, Qdrant and LiteLLM.
+
+## How it works
+
+<img width="1168" height="1623" alt="how-it-works" src="https://github.com/user-attachments/assets/280eb7ea-be52-48f0-b55e-e88ff72b0bf3" />
+
+## Architecture
+
+Hexagonal architecture: the domain logic depends only on ports (interfaces), so an adapter such as Redis or Qdrant can be replaced without changing it.
+
+```
+api/             HTTP layer (FastAPI)
+caching/         cache policy, entity guard, Redis and Qdrant adapters
+revalidation/    cross-encoder revalidation
+llm_gateway/     LiteLLM adapter
+scripts/         end-to-end check
+tests/           unit tests and benchmark
+main.py          composition root
+```
+
 ## Results
 
 ### End-to-end demo (Docker Compose, Groq, clean cache)
