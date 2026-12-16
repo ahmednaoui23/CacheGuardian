@@ -1,5 +1,5 @@
 import math
-from sentence_transformers import SentenceTransformer, CrossEncoder, util
+from sentence_transformers import CrossEncoder, SentenceTransformer, util
 
 A = "Quel est le tarif de l'offre Pro en 2023 ?"
 B = "Combien coûte l'offre Pro en 2023 ?"
